@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { useApiData } from '../api/useApiData.js';
 
 type Team = {
@@ -10,7 +11,7 @@ type Team = {
 type TeamsResponse = { teams: Team[] };
 
 export default function Teams() {
-  const { data, error, loading } = useApiData<TeamsResponse>('/api/teams');
+  const { data, error, loading } = useApiData<TeamsResponse>('/api/teams', getJson<TeamsResponse>);
 
   return (
     <section aria-labelledby="teams-heading">

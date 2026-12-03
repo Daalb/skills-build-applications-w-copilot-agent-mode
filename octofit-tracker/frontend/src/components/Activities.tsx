@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { useApiData } from '../api/useApiData.js';
 
 type Activity = {
@@ -11,7 +12,7 @@ type Activity = {
 type ActivitiesResponse = { activities: Activity[] };
 
 export default function Activities() {
-  const { data, error, loading } = useApiData<ActivitiesResponse>('/api/activities');
+  const { data, error, loading } = useApiData<ActivitiesResponse>('/api/activities', getJson<ActivitiesResponse>);
 
   return (
     <section aria-labelledby="activities-heading">

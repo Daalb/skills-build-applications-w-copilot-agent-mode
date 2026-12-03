@@ -30,13 +30,13 @@ OctoFit Tracker is a three-tier application for a school fitness program. The st
 
 Implement from the data tier outward. Keep the frontend responsible for rendering and user interaction, the API responsible for validation and application behavior, and Mongoose responsible for persisted shape and field validation. Do not add authentication in this exercise.
 
-- **Presentation tier decision:** Use the shared API client for relative `/api` requests. Keep route-level pages focused on rendering and interaction, with accessible loading, empty, success, and error states.
-- **Logic tier decision:** Keep Express routes thin and delegate behavior to service functions. Validate request shape and referenced records before writes, and return deliberate 4xx responses for invalid or unknown input rather than exposing cast or validation errors as 500s.
-- **Data tier decision:** Define required fields, defaults, and relationships in Mongoose schemas. Seed stable demo records with upserts; preserve unrelated records and reconcile a demo user's previous team membership when moving that fixture.
-- **Activity tracking approach:** Accept only the user, team, activity type, and minutes from the client. Verify both referenced records, calculate points in the logic tier, and persist the activity with its occurrence time.
-- **Team management approach:** Require a non-empty name, preserve the submitted name and mascot, and default members to an empty array. Keep user/team membership relationships consistent when members are assigned.
-- **Leaderboard approach:** Sum persisted activity points per team, include teams without activity with zero points, sort highest total first, and assign ranks starting at 1.
-- **Workout suggestions approach:** Find the user by email, use their fitness goal and recent activity to choose a relevant stored workout, and include a reason for the first suggestion. Return a deliberate 4xx response when no user matches.
+- Presentation tier decision: Use the shared API client for relative `/api` requests. Keep route-level pages focused on rendering and interaction, with accessible loading, empty, success, and error states.
+- Logic tier decision: Keep Express routes thin and delegate behavior to service functions. Validate request shape and referenced records before writes, and return deliberate 4xx responses for invalid or unknown input rather than exposing cast or validation errors as 500s.
+- Data tier decision: Define required fields, defaults, and relationships in Mongoose schemas. Seed stable demo records with upserts; preserve unrelated records and reconcile a demo user's previous team membership when moving that fixture.
+- Activity tracking approach: Accept only the user, team, activity type, and minutes from the client. Verify both referenced records, calculate points in the logic tier, and persist the activity with its occurrence time.
+- Team management approach: Require a non-empty name, preserve the submitted name and mascot, and default members to an empty array. Keep user/team membership relationships consistent when members are assigned.
+- Leaderboard approach: Sum persisted activity points per team, include teams without activity with zero points, sort highest total first, and assign ranks starting at 1.
+- Workout suggestions approach: Find the user by email, use their fitness goal and recent activity to choose a relevant stored workout, and include a reason for the first suggestion. Return a deliberate 4xx response when no user matches.
 
 ## Test plan
 

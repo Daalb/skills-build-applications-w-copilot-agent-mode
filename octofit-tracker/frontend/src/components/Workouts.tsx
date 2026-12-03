@@ -1,4 +1,5 @@
 import { FormEvent, useState } from 'react';
+import { getJson } from '../api/client.js';
 import { useApiData } from '../api/useApiData.js';
 
 type WorkoutSuggestion = {
@@ -16,6 +17,7 @@ export default function Workouts() {
   const [email, setEmail] = useState('mona@example.com');
   const { data, error, loading } = useApiData<SuggestionsResponse>(
     `/api/workouts/suggestions/${encodeURIComponent(email)}`,
+    getJson<SuggestionsResponse>,
   );
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {

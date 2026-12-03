@@ -1,3 +1,4 @@
+import { getJson } from '../api/client.js';
 import { useApiData } from '../api/useApiData.js';
 
 type LeaderboardEntry = {
@@ -9,7 +10,7 @@ type LeaderboardEntry = {
 type LeaderboardResponse = { leaderboard: LeaderboardEntry[] };
 
 export default function Leaderboard() {
-  const { data, error, loading } = useApiData<LeaderboardResponse>('/api/leaderboard');
+  const { data, error, loading } = useApiData<LeaderboardResponse>('/api/leaderboard', getJson<LeaderboardResponse>);
 
   return (
     <section aria-labelledby="leaderboard-heading">

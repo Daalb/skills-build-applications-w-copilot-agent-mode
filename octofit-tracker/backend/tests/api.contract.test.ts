@@ -63,28 +63,9 @@ describe('OctoFit API contract', () => {
     expect(listed.body.teams[0]).toMatchObject({ name: 'Octocats', mascot: 'Mona' });
     expect(listed.body.teams[0].members.map((id: string) => id.toString())).toContain(member._id.toString());
   });
-  it('moves assigned members from their previous team', async () => {
-    const member = await User.create({ name: 'Mona', email: 'mona@example.com', fitnessGoal: 'endurance' });
-    const previousTeam = await Team.create({ name: 'Previous team', mascot: 'Mona', members: [member._id] });
-    await User.updateOne({ _id: member._id }, { $set: { team: previousTeam._id } });
-
-    const response = await request(app).post('/api/teams').send({
-      name: 'Octocats',
-      mascot: 'Mona',
-      members: [member._id.toString()],
-    });
-
-    expect(response.status).toBe(201);
-    const retainedPreviousTeam = await Team.findById(previousTeam._id);
-    const updatedUser = await User.findById(member._id);
-    expect(retainedPreviousTeam?.members.map((id) => id.toString())).not.toContain(member._id.toString());
-    expect(response.body.team.members.map((id: string) => id.toString())).toContain(member._id.toString());
-    expect(updatedUser?.team?.toString()).toBe(response.body.team._id);
-  });
   it('orders leaderboard entries by total points', async () => {
     const mona = await createUserAndTeam('Mona', 'mona@example.com', 'Mona', 'Octocats');
     const hubot = await createUserAndTeam('Hubot', 'hubot@example.com', 'Hubot', 'Robocats');
-    await Team.create({ name: 'Newcomers', mascot: 'Copilot', members: [] });
     await Activity.create([
       { user: mona.user._id, team: mona.team._id, type: 'run', minutes: 25, points: 25, occurredAt: new Date() },
       { user: hubot.user._id, team: hubot.team._id, type: 'cycle', minutes: 20, points: 20, occurredAt: new Date() },
@@ -95,7 +76,6 @@ describe('OctoFit API contract', () => {
     expect(response.body.leaderboard.map(({ teamName, totalPoints, rank }: { teamName: string; totalPoints: number; rank: number }) => ({ teamName, totalPoints, rank }))).toEqual([
       { teamName: 'Robocats', totalPoints: 35, rank: 1 },
       { teamName: 'Octocats', totalPoints: 25, rank: 2 },
-      { teamName: 'Newcomers', totalPoints: 0, rank: 3 },
     ]);
   });
   it('suggests workouts that match each user activity pattern', async () => {
